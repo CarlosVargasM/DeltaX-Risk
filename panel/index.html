@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>DeltaX Risk</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="bar"><div class="shell head">
+    <a class="brand" href="./"><span aria-hidden="true">Δ</span> DeltaX <b>RISK</b></a>
+    <label class="language"><span class="sr" data-t="language">Idioma</span>
+      <select id="language"><option value="es">ES</option><option value="en">EN</option></select>
+    </label>
+  </div></header>
+  <main class="shell">
+    <h1 data-t="title">Matriz de riesgos</h1>
+    <p class="intro" data-t="intro"></p>
+    <form id="assessment">
+      <div class="workspace">
+        <section class="card matrix" aria-labelledby="matrix-title">
+          <h2 id="matrix-title" data-t="matrix">Configuración de la matriz</h2>
+          <div class="controls">
+            <label><span data-t="rows"></span><input id="rows" type="number" min="1" max="10" required value="3"></label>
+            <label><span data-t="columns"></span><input id="columns" type="number" min="1" max="10" required value="3"></label>
+            <button id="resize" type="button" data-t="resize"></button>
+            <button id="demo" type="button" data-t="loadDemo"></button>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="matrix-title"><table id="table"></table></div>
+        </section>
+        <section class="card entry" aria-labelledby="entry-title">
+          <h2 id="entry-title" data-t="entry"></h2>
+          <div class="fields">
+            <label><span data-t="probability"></span><input id="probability" type="number" min="1" required value="2"></label>
+            <label><span data-t="impact"></span><input id="impact" type="number" min="1" required value="3"></label>
+            <label><span data-t="status"></span><select id="status" required></select></label>
+            <label><span data-t="source"></span><input id="source" maxlength="200"></label>
+            <label><span data-t="date"></span><input id="date" type="date"></label>
+            <label><span data-t="method"></span><input id="method" maxlength="200"></label>
+            <label><span data-t="confidence"></span><input id="confidence" maxlength="100"></label>
+          </div>
+          <p class="muted" data-t="privacy"></p>
+          <button class="primary" type="submit" data-t="calculate"></button>
+          <p id="error" role="alert" hidden></p>
+        </section>
+        <section class="card result" aria-labelledby="result-title">
+          <h2 id="result-title" data-t="result"></h2>
+          <div aria-live="polite" aria-atomic="true">
+            <p id="level">—</p>
+            <p id="pair"></p>
+            <p id="status-display"></p>
+          </div>
+          <dl id="trace"></dl>
+          <button id="export" type="button" disabled data-t="export"></button>
+        </section>
+      </div>
+    </form>
+    <section class="card limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-t="limits"></h2>
+      <p data-t="limitation"></p>
+    </section>
+  </main>
+</body>
+</html>
