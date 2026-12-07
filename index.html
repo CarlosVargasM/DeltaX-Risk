@@ -6,6 +6,7 @@
 <title>DeltaX | Exposición a amenazas</title>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.mjs"></script>
+<script type="module" src="advanced-analysis-ui.mjs"></script>
 </head>
 <body data-project="Risk" data-columns="territorio,amenaza,periodo,poblacion_expuesta,superficie_ha,valor_expuesto,probabilidad_pct,fuente">
 <main>
@@ -24,6 +25,7 @@
 <div class="scroll"><table hidden><thead></thead><tbody></tbody></table></div>
 <p><button id="download" disabled>Exportar resultados CSV</button></p>
 </section>
+<section aria-labelledby="advanced-title"><h2 id="advanced-title">Escenarios de pérdidas por amenaza</h2><p>Diferencia valor expuesto, probabilidad de ocurrencia y daño condicionado al evento. No constituye una probabilidad calibrada ni suma amenazas que podrían superponerse.</p><form id="advanced-form"><div class="controls"><label>Territorio<input name="territorio" type="text" required></label><label>Amenaza<input name="amenaza" type="text" required></label><label>Período<input name="periodo" type="text" required></label><label>Moneda<select name="moneda" required><option value="">Seleccionar</option><option>USD</option><option>DOP</option><option>PEN</option></select></label><label>Fuente de probabilidad y daño<input name="fuente" type="text" required></label><label>Valor expuesto<input name="valor_expuesto" type="number" min="0" step="any" required></label><label>Probabilidad (%)<input name="probabilidad_pct" type="number" min="0" step="any" max="100" required></label><label>Daño mínimo (%)<input name="dano_min_pct" type="number" min="0" step="any" max="100" required></label><label>Daño medio (%)<input name="dano_medio_pct" type="number" min="0" step="any" max="100" required></label><label>Daño máximo (%)<input name="dano_max_pct" type="number" min="0" step="any" max="100" required></label><button type="submit">Incorporar análisis</button></div></form><p><output id="advanced-status" aria-live="polite"></output></p><div class="scroll"><table><thead><tr id="advanced-head"></tr></thead><tbody id="advanced-rows"></tbody></table></div><button type="button" id="advanced-export" disabled>Exportar análisis</button> <button type="button" id="advanced-clear">Limpiar resultados</button></section>
 </main>
 </body>
 </html>
