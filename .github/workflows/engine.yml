@@ -17,4 +17,5 @@ jobs:
       - run: node --check direct-controls.js
 
       - run: node --test tests/institutional.test.mjs
+      - run: node --test tests/territorial-geometry.test.mjs
       - run: node --check risk-institutional.mjs
