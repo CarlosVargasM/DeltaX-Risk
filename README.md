@@ -32,3 +32,6 @@ Ejecuta las pruebas locales desde la raíz del repositorio.
 ```sh
 python3 -m unittest discover -v
 ```
+
+## Metodologías institucionales
+[Registro de fuentes y alcance](methodology.md). La entrada principal usa PARM, WMO 2015 e INFORM (agregación); context.html conserva la terminal previa.
